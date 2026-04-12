@@ -3,134 +3,201 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>龍蟾小宇宙 | 你的專屬小精靈團隊</title>
+<title>龍蟾小宇宙 | 養一隻會做事的小夥伴</title>
+<meta name="description" content="不用學任何難的東西！像餎電子雞一樣簡單，養一隻會幫你做事的小夥伴。台灣製造，符合人工智慧基本法。">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Noto Sans TC',sans-serif;background:#fef3c7;color:#1e293b;overflow-x:hidden}
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#fde68a 0%,#fed7aa 50%,#fecaca 100%);padding:2rem;position:relative;overflow:hidden}
-.floating{animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
-.bounce{animation:bounce 2s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
-.sparkle{position:absolute;width:10px;height:10px;background:#fbbf24;border-radius:50%;animation:sparkle 2s infinite}
+body{font-family:'Noto Sans TC',sans-serif;background:#fffbeb;color:#1e293b;overflow-x:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#fef3c7 0%,#fce7f3 50%,#dbeafe 100%);padding:2rem;position:relative;overflow:hidden}
+.pet{font-size:8rem;cursor:pointer;user-select:none;transition:0.2s}
+.pet:hover{transform:scale(1.2)}
+.pet-eyes{position:relative;display:inline-block}
+.pet-eyes::after{content:'';position:absolute;top:20%;left:30%;width:15%;height:20%;background:#fff;border-radius:50%;animation:blink 3s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(0.1)}}
+.jump{animation:jump 1s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-40px) rotate(-5deg)}50%{transform:translateY(-50px) rotate(0)}70%{transform:translateY(-40px) rotate(5deg)}}
+.wiggle{animation:wiggle 2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.float{animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.sparkle{position:absolute;border-radius:50%;background:#fbbf24;animation:sparkle 2s infinite}
 @keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
-h1{font-size:3rem;margin-bottom:1rem;background:linear-gradient(135deg,#f97316,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
-.subtitle{font-size:1.4rem;color:#78350f;max-width:600px;line-height:1.8;margin-bottom:2rem}
-.cta{display:inline-block;padding:1.2rem 3rem;background:linear-gradient(135deg,#f97316,#ec4899);color:#fff;border-radius:50px;font-size:1.3rem;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(249,115,22,0.4);transition:0.3s}
+h1{font-size:2.8rem;margin-bottom:0.5rem;background:linear-gradient(135deg,#f97316,#ec4899,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
+h2{font-size:2rem;color:#c2410c;margin-bottom:1rem}
+.bubble{font-size:1.3rem;color:#78350f;max-width:550px;line-height:2;margin:1rem auto;background:#fff;border-radius:24px;padding:1.5rem 2rem;box-shadow:0 4px 20px rgba(0,0,0,0.06);position:relative}
+.bubble::after{content:'';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);border:12px solid transparent;border-top-color:#fff}
+.cta{display:inline-block;padding:1.2rem 3rem;background:linear-gradient(135deg,#f97316,#ec4899);color:#fff;border-radius:50px;font-size:1.3rem;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(249,115,22,0.4);transition:0.3s;margin-top:1.5rem}
 .cta:hover{transform:scale(1.08);box-shadow:0 12px 40px rgba(249,115,22,0.6)}
-.section{padding:4rem 2rem;text-align:center}
-.section h2{font-size:2.2rem;margin-bottom:1rem;color:#c2410c}
-.section p{color:#78350f;font-size:1.1rem;margin-bottom:2rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
-.card{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:0.3s;border:3px solid transparent}
-.card:hover{transform:translateY(-8px);border-color:#f97316;box-shadow:0 8px 30px rgba(249,115,22,0.2)}
-.card .icon{font-size:3.5rem;margin-bottom:1rem}
-.card h3{font-size:1.3rem;color:#c2410c;margin-bottom:0.5rem}
-.card p{color:#78350f;line-height:1.7;font-size:1rem}
+.section{padding:4rem 1.5rem;text-align:center}
+.section p{color:#78350f;font-size:1.1rem;margin-bottom:2rem;line-height:1.8}
+.lego-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
+.lego-block{background:#fff;border-radius:20px;padding:2rem 1.5rem;box-shadow:0 4px 20px rgba(0,0,0,0.06);transition:0.3s;border:4px solid transparent;cursor:pointer;position:relative;overflow:hidden}
+.lego-block:hover{transform:translateY(-8px) scale(1.02);border-color:#f97316}
+.lego-block .pet-icon{font-size:4rem;margin-bottom:0.8rem;display:block}
+.lego-block h3{font-size:1.2rem;color:#c2410c;margin-bottom:0.5rem}
+.lego-block p{color:#78350f;line-height:1.7;font-size:0.95rem}
+.lego-block .level{position:absolute;top:12px;right:12px;background:#fef3c7;color:#f97316;font-size:0.7rem;padding:3px 10px;border-radius:20px;font-weight:700}
+.quest{background:#fff7ed}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;max-width:900px;margin:0 auto}
+.step{background:#fff;border-radius:20px;padding:1.5rem;width:200px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.05);border-bottom:4px solid #f97316}
+.step .num{width:40px;height:40px;background:linear-gradient(135deg,#f97316,#ec4899);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 0.8rem;font-weight:900;font-size:1.2rem}
+.step h4{color:#c2410c;margin-bottom:0.3rem}
+.step p{font-size:0.85rem;color:#78350f}
+.achieve{background:linear-gradient(135deg,#ede9fe,#fce7f3)}
+.badge-row{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:1.5rem}
+.badge{background:#fff;border-radius:16px;padding:1rem 1.5rem;font-size:0.95rem;box-shadow:0 2px 10px rgba(0,0,0,0.05);border:2px solid #e9d5ff;transition:0.3s}
+.badge:hover{transform:scale(1.05);border-color:#8b5cf6}
+.badge .icon{font-size:1.5rem;margin-right:0.5rem}
 .pricing{background:#fff7ed}
-.price-card{background:#fff;border-radius:24px;padding:2.5rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:3px solid #fed7aa;transition:0.3s}
-.price-card.popular{border-color:#f97316;transform:scale(1.05)}
-.price-card:hover{box-shadow:0 8px 30px rgba(249,115,22,0.3)}
-.price-card .egg{font-size:4rem;margin-bottom:1rem}
-.price-card h3{font-size:1.5rem;color:#c2410c}
-.price-card .price{font-size:2.5rem;font-weight:900;color:#f97316;margin:1rem 0}
-.price-card .price span{font-size:1rem;color:#78350f;font-weight:400}
-.price-card ul{list-style:none;text-align:left;margin:1.5rem 0}
-.price-card li{padding:0.5rem 0;color:#78350f;font-size:0.95rem}
-.price-card li::before{content:'\2728 ';margin-right:0.5rem}
-.contact{background:linear-gradient(135deg,#fde68a,#fecaca);padding:4rem 2rem;text-align:center}
-.contact form{max-width:500px;margin:2rem auto;display:flex;flex-direction:column;gap:1rem}
-.contact input,.contact textarea{padding:1rem;border-radius:12px;border:2px solid #fed7aa;font-size:1rem;font-family:inherit;background:#fff}
-.contact input:focus,.contact textarea:focus{outline:none;border-color:#f97316}
-.contact textarea{min-height:120px;resize:vertical}
-.contact button{padding:1rem;background:linear-gradient(135deg,#f97316,#ec4899);color:#fff;border:none;border-radius:50px;font-size:1.2rem;font-weight:700;cursor:pointer;transition:0.3s}
-.contact button:hover{transform:scale(1.05)}
-footer{background:#1e293b;color:#fef3c7;padding:2rem;text-align:center;font-size:0.9rem}
-.tg-float{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:linear-gradient(135deg,#0088cc,#00aaff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;text-decoration:none;box-shadow:0 4px 20px rgba(0,136,204,0.5);z-index:999;animation:bounce 2s infinite}
-.monster{display:inline-block;animation:wiggle 2s ease-in-out infinite}
-@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.price-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
+.price-card{background:#fff;border-radius:24px;padding:2rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.06);border:3px solid #fed7aa;transition:0.3s}
+.price-card.hot{border-color:#f97316;transform:scale(1.03);box-shadow:0 8px 30px rgba(249,115,22,0.2)}
+.price-card:hover{box-shadow:0 8px 30px rgba(249,115,22,0.25)}
+.price-card .egg{font-size:3.5rem;margin-bottom:0.5rem}
+.price-card h3{font-size:1.4rem;color:#c2410c}
+.price-card .price{font-size:2.5rem;font-weight:900;color:#f97316;margin:0.8rem 0}
+.price-card .price span{font-size:0.9rem;color:#78350f;font-weight:400}
+.price-card ul{list-style:none;text-align:left;margin:1rem 0}
+.price-card li{padding:0.4rem 0;color:#78350f;font-size:0.9rem}
+.price-card li::before{content:'\2728 '}
+.contact-sec{background:linear-gradient(135deg,#fef3c7,#fce7f3);padding:4rem 1.5rem;text-align:center}
+.contact-sec form{max-width:480px;margin:1.5rem auto;display:flex;flex-direction:column;gap:0.8rem}
+.contact-sec input,.contact-sec textarea{padding:1rem;border-radius:14px;border:2px solid #fed7aa;font-size:1rem;font-family:inherit;background:#fff}
+.contact-sec input:focus,.contact-sec textarea:focus{outline:none;border-color:#f97316}
+.contact-sec textarea{min-height:100px;resize:vertical}
+.contact-sec button{padding:1rem;background:linear-gradient(135deg,#f97316,#ec4899);color:#fff;border:none;border-radius:50px;font-size:1.2rem;font-weight:700;cursor:pointer;transition:0.3s}
+.contact-sec button:hover{transform:scale(1.05)}
+footer{background:#1e293b;color:#fef3c7;padding:2rem;text-align:center;font-size:0.85rem}
+footer a{color:#fbbf24;text-decoration:none}
+.tg-btn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:linear-gradient(135deg,#0088cc,#00aaff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;text-decoration:none;box-shadow:0 4px 20px rgba(0,136,204,0.5);z-index:999;animation:jump 2s infinite}
+.line-btn{position:fixed;bottom:20px;left:20px;width:60px;height:60px;background:#06c755;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff;text-decoration:none;box-shadow:0 4px 20px rgba(6,199,85,0.5);z-index:999;animation:float 3s infinite;font-weight:900}
+.compliance{background:#f0fdf4;padding:2rem 1.5rem;text-align:center;font-size:0.85rem;color:#166534;border-top:2px solid #bbf7d0}
 </style>
 </head>
 <body>
 
-<!-- 主角區 -->
+<!-- === 主角區 === -->
 <div class="hero">
-  <div class="floating" style="font-size:6rem">🦞</div>
+  <div class="pet jump" id="mainPet" onclick="this.style.animation='none';setTimeout(()=>this.style.animation='jump 1s ease-in-out infinite',100)">🦞</div>
   <h1>龍蟾小宇宙</h1>
-  <p class="subtitle">想像一下，你有一群可愛的小精靈，每天幫你回覆客人、收錢、發通知…你只要跺著，他們就會乖乖工作！</p>
-  <a href="#contact" class="cta">✨ 我要領養小精靈 ✨</a>
+  <div class="bubble">嘿！我是小龍蟾！<br>我會幫你做事情喜！<br>你不用學任何難的東西，<br>就像餎電子雞一樣簡單！</div>
+  <a href="#start" class="cta">🌟 來喔！領餎小夥伴 🌟</a>
+  <p style="margin-top:1rem;color:#78350f;font-size:0.9rem">👆 戳上面的小龍蟾，他會跳舞哦！</p>
 </div>
 
-<!-- 小精靈介紹 -->
-<div class="section">
-  <h2>✨ 你的小精靈團隊 ✨</h2>
-  <p>每隻小精靈都有自己的獨門絕活，組在一起就是無敵團隊！</p>
-  <div class="cards">
-    <div class="card">
-      <div class="icon monster">🤖</div>
-      <h3>聊天小精靈</h3>
-      <p>客人問啎麼他都會回！半夜三點也不會睡著，24 小時都在線。而且超聯明，會自己判斷客人想要什麼！</p>
+<!-- === 引導式情境：三步驟 === -->
+<div class="section quest" id="start">
+  <h2>🎮 三步驟就好了！跟玩遊戲一樣簡單</h2>
+  <p>不用學任何難的東西，跟著小龍蟾走就對了！</p>
+  <div class="steps">
+    <div class="step">
+      <div class="num">1</div>
+      <h4>🥚 選一隻蛋</h4>
+      <p>挑一個你喜歡的小夥伴套餐，就像挑寶可夢一樣！</p>
     </div>
-    <div class="card">
-      <div class="icon monster">💰</div>
-      <h3>收錢小精靈</h3>
-      <p>客人下單了？他幫你收錢！信用卡、轉帳、超商代碼…台灣人感要用的付款方式他都會！錢收到馬上通知你。</p>
+    <div class="step">
+      <div class="num">2</div>
+      <h4>💬 跟他說說話</h4>
+      <p>告訴小夥伴你是賣什麼的，他就會記住囉！</p>
     </div>
-    <div class="card">
-      <div class="icon monster">📢</div>
-      <h3>通知小精靈</h3>
-      <p>有人填表單？有人付款？客人問啎麼？他會馬上傳訊息到你的 Telegram，讓你隨時掌握狀況！</p>
-    </div>
-    <div class="card">
-      <div class="icon monster">📋</div>
-      <h3>管家小精靈</h3>
-      <p>所有客人資料、訂單記錄、追蹤進度…他都會幫你整理得清清楚楚，像一本魔法筆記本！</p>
-    </div>
-    <div class="card">
-      <div class="icon monster">🌐</div>
-      <h3>飛毛腿小精靈</h3>
-      <p>你的網站在全世界都超快！不管客人在台北還是東京，打開都像閃電一樣快！</p>
-    </div>
-    <div class="card">
-      <div class="icon monster">🔧</div>
-      <h3>編蹈小精靈</h3>
-      <p>所有小精靈的總指揮！他會安排誰先做什麼、誰後做什麼，讓所有事情自動串在一起。</p>
+    <div class="step">
+      <div class="num">3</div>
+      <h4>🚀 放他去工作</h4>
+      <p>小夥伴會自動幫你回客人、收錢、發通知！</p>
     </div>
   </div>
 </div>
 
-<!-- 價格區 -->
+<!-- === 小夥伴團隊 === -->
+<div class="section">
+  <h2>🌈 你的小夥伴團隊 🌈</h2>
+  <p>每隻小夥伴都有不同的超能力，就像樂高積木一樣組在一起！</p>
+  <div class="lego-grid">
+    <div class="lego-block">
+      <span class="level">Lv.1 聊天</span>
+      <span class="pet-icon wiggle">👻</span>
+      <h3>聊天寶寶</h3>
+      <p>客人問什麼他都會回！半夜三點也不會睡著，超耐操的小傢伙。而且他越聊越聯明，讓客人覺得你超及時！</p>
+    </div>
+    <div class="lego-block">
+      <span class="level">Lv.2 收錢</span>
+      <span class="pet-icon float">💰</span>
+      <h3>蔱宝龜</h3>
+      <p>客人要付錢？交給他！信用卡、轉帳、超商付款…台灣人感用的方式他全都會！錢一到帳馬上 LINE 你。</p>
+    </div>
+    <div class="lego-block">
+      <span class="level">Lv.3 通知</span>
+      <span class="pet-icon jump">🐤</span>
+      <h3>報報鳥</h3>
+      <p>有人填表單？有人付款？客人問了什麼？他馬上飛來告訴你！Telegram 和 LINE 都會通知。</p>
+    </div>
+    <div class="lego-block">
+      <span class="level">Lv.4 管家</span>
+      <span class="pet-icon wiggle">📚</span>
+      <h3>筆記貓</h3>
+      <p>所有客人資料、訂單紀錄、誰買了什麼…他都會幫你記得清清楚楚，像魔法筆記本一樣！</p>
+    </div>
+    <div class="lego-block">
+      <span class="level">Lv.5 超快</span>
+      <span class="pet-icon float">⚡</span>
+      <h3>閃電俠</h3>
+      <p>讓你的網站在全世界都超快！台北、高雄、東京都像閃電一樣咕一下就開好。</p>
+    </div>
+    <div class="lego-block">
+      <span class="level">Lv.MAX</span>
+      <span class="pet-icon jump">🤴</span>
+      <h3>指揮官</h3>
+      <p>所有小夥伴的大老闆！他會安排誰先做什麼，讓所有事情像魔法一樣自動串在一起。</p>
+    </div>
+  </div>
+</div>
+
+<!-- === 成就系統 === -->
+<div class="section achieve">
+  <h2>🏆 成就解鎖！小夥伴會變強 🏆</h2>
+  <p>跟小夥伴一起完成任務，解鎖更多超能力！</p>
+  <div class="badge-row">
+    <div class="badge"><span class="icon">🌟</span>第一個客人回覆</div>
+    <div class="badge"><span class="icon">💸</span>第一筆收款</div>
+    <div class="badge"><span class="icon">📱</span>LINE 通知啟動</div>
+    <div class="badge"><span class="icon">🚀</span>網站上線了</div>
+    <div class="badge"><span class="icon">👑</span>月營收突破萬元</div>
+    <div class="badge"><span class="icon">🎉</span>小夥伴升級了</div>
+  </div>
+</div>
+
+<!-- === 價格 === -->
 <div class="section pricing">
-  <h2>🌟 領養套餐 🌟</h2>
-  <p>選一個適合你的套餐，小精靈就會開始幫你工作囉！</p>
-  <div class="cards">
+  <h2>🥚 選一隻蛋開始餎吧 🥚</h2>
+  <p>選一個套餐，小夥伴就會孵出來幫你做事！</p>
+  <div class="price-cards">
     <div class="price-card">
       <div class="egg">🥚</div>
-      <h3>孤狼蛋</h3>
+      <h3>小蛋包</h3>
       <div class="price">$2,990<span>/月</span></div>
       <ul>
-        <li>聊天小精靈 x1</li>
-        <li>通知小精靈 x1</li>
-        <li>管家小精靈 x1</li>
+        <li>聊天寶寶 x1</li>
+        <li>報報鳥 x1</li>
+        <li>筆記貓 x1</li>
         <li>每月 500 則訊息</li>
         <li>基本網站一頁</li>
       </ul>
-      <a href="#contact" class="cta" style="font-size:1rem;padding:0.8rem 2rem">選這個！</a>
+      <a href="#contact" class="cta" style="font-size:1rem;padding:0.8rem 2rem">我要這隻！</a>
     </div>
-    <div class="price-card popular">
+    <div class="price-card hot">
       <div class="egg">🔥</div>
       <h3>戰鬥團隊</h3>
       <div class="price">$6,990<span>/月</span></div>
       <ul>
-        <li>全部 6 隻小精靈</li>
-        <li>綠界收錢功能</li>
-        <li>Telegram 即時通知</li>
+        <li>全部 6 隻小夥伴</li>
+        <li>綠界收款功能</li>
+        <li>Telegram + LINE 通知</li>
         <li>無限訊息</li>
         <li>專屬網站 + 網址</li>
-        <li>每週報告</li>
+        <li>每週成績單</li>
       </ul>
-      <a href="#contact" class="cta" style="font-size:1rem;padding:0.8rem 2rem">最多人選！</a>
+      <a href="#contact" class="cta" style="font-size:1rem;padding:0.8rem 2rem">🔥 最多人選！</a>
     </div>
     <div class="price-card">
       <div class="egg">👑</div>
@@ -138,76 +205,73 @@ footer{background:#1e293b;color:#fef3c7;padding:2rem;text-align:center;font-size
       <div class="price">$14,990<span>/月</span></div>
       <ul>
         <li>戰鬥團隊全部功能</li>
-        <li>小精靈學會你的說話方式</li>
-        <li>多個網站支援</li>
-        <li>專人管家服務</li>
-        <li>優先新功能體驗</li>
-        <li>電話諮詢支援</li>
+        <li>小夥伴學會你的說話方式</li>
+        <li>多個網站都可以</li>
+        <li>專人管家</li>
+        <li>優先新功能</li>
+        <li>電話支援</li>
       </ul>
       <a href="#contact" class="cta" style="font-size:1rem;padding:0.8rem 2rem">我要最強的！</a>
     </div>
   </div>
 </div>
 
-<!-- 聯絡區 -->
-<div class="contact" id="contact">
-  <h2>📨 跟小精靈說說話 📨</h2>
-  <p class="subtitle" style="margin:0 auto 1rem;color:#78350f">留下你的名字和聯絡方式，我們的小精靈會在 5 分鐘內跟你打招呼！</p>
-  <form id="contactForm">
+<!-- === 聯絡 === -->
+<div class="contact-sec" id="contact">
+  <h2>📨 跟小龍蟾說說話 📨</h2>
+  <p style="color:#78350f">留下名字和手機，小龍蟾 5 分鐘內跟你打招呼！</p>
+  <form id="cf" action="https://n8n.aiforseo.vip/webhook/contact" method="POST">
     <input type="text" name="name" placeholder="👤 你的名字" required>
     <input type="tel" name="phone" placeholder="📱 手機號碼" required>
-    <input type="email" name="email" placeholder="✉️ 電子信箱（可以不填）">
-    <textarea name="message" placeholder="💬 跟小精靈說說你的需要..."></textarea>
-    <button type="submit">🚀 送出訊息！</button>
+    <input type="email" name="email" placeholder="✉️ 信箱（可以不填）">
+    <textarea name="message" placeholder="💬 想跟小龍蟾說什麼…"></textarea>
+    <button type="submit">🚀 送出！</button>
   </form>
-  <p id="formMsg" style="margin-top:1rem;font-weight:700;color:#16a34a;display:none">✨ 收到囉！小精靈馬上去找你！ ✨</p>
+  <p id="ok" style="margin-top:1rem;font-weight:700;color:#16a34a;display:none">✨ 收到囉！小龍蟾馬上去找你！ ✨</p>
 </div>
 
-<!-- 底部 -->
+<!-- === 合規 === -->
+<div class="compliance">
+  <p>🇹🇼 符合《人工智慧基本法》（115年1月14日施行）| 以人為本、風險管控、透明負責 | 台灣製造 🦞</p>
+  <p style="margin-top:0.5rem">本服務採用風險導向管理，提供透明的服務說明與資料處理原則。</p>
+</div>
+
+<!-- === 底部 === -->
 <footer>
-  <p>🦞 © 2026 龍蟾小宇宙 | 你的專屬小精靈團隊</p>
-  <p style="margin-top:0.5rem;font-size:0.8rem;color:#94a3b8">彰化縣鹿港鎮 | 服務全台灣</p>
+  <p>🦞 © 2026 龍蟾小宇宙 | 彰化縣鹿港鎮 | 服務全台灣</p>
+  <p style="margin-top:0.5rem"><a href="https://t.me/lobsteragent">Telegram</a> | <a href="#contact">聯絡我們</a></p>
 </footer>
 
-<!-- Telegram 浮動按鈕 -->
-<a href="https://t.me/lobsteragent" target="_blank" class="tg-float" title="傳訊息給我們">✈️</a>
+<!-- === 浮動按鈕 === -->
+<a href="https://t.me/lobsteragent" target="_blank" class="tg-btn" title="Telegram">✈️</a>
+<a href="https://line.me/ti/p/@lobsteragent" target="_blank" class="line-btn" title="LINE">L</a>
 
 <script>
-// 星星動畫
-function createSparkles(){
-  const hero=document.querySelector('.hero');
-  for(let i=0;i<20;i++){
-    const s=document.createElement('div');
+(function(){
+  var h=document.querySelector('.hero');
+  for(var i=0;i<25;i++){
+    var s=document.createElement('div');
     s.className='sparkle';
     s.style.left=Math.random()*100+'%';
     s.style.top=Math.random()*100+'%';
     s.style.animationDelay=Math.random()*3+'s';
-    s.style.width=s.style.height=(4+Math.random()*8)+'px';
-    hero.appendChild(s);
+    var sz=4+Math.random()*8;
+    s.style.width=sz+'px';s.style.height=sz+'px';
+    h.appendChild(s);
   }
-}
-createSparkles();
-
-// 表單提交
-document.getElementById('contactForm').addEventListener('submit',async function(e){
-  e.preventDefault();
-  const fd=new FormData(this);
-  const data=Object.fromEntries(fd);
-  const btn=this.querySelector('button');
-  btn.textContent='\u2728 \u50b3\u9001\u4e2d...';
-  btn.disabled=true;
-  try{
-    await fetch('https://n8n.aiforseo.vip/webhook/contact',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(data)
-    });
-  }catch(e){}
-  document.getElementById('formMsg').style.display='block';
-  btn.textContent='\u2705 \u5df2\u9001\u51fa\uff01';
-  this.reset();
-  setTimeout(()=>{btn.textContent='\ud83d\ude80 \u9001\u51fa\u8a0a\u606f\uff01';btn.disabled=false;},3000);
-});
+  document.getElementById('cf').addEventListener('submit',function(e){
+    e.preventDefault();
+    var fd=new FormData(this);
+    var d={};fd.forEach(function(v,k){d[k]=v});
+    var btn=this.querySelector('button');
+    btn.textContent='\u2728 \u50b3\u9001\u4e2d...';btn.disabled=true;
+    fetch('https://n8n.aiforseo.vip/webhook/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(function(){});
+    document.getElementById('ok').style.display='block';
+    btn.textContent='\u2705 \u5df2\u9001\u51fa\uff01';
+    this.reset();
+    setTimeout(function(){btn.textContent='\ud83d\ude80 \u9001\u51fa\uff01';btn.disabled=false;},3000);
+  });
+})();
 </script>
 </body>
 </html>
