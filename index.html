@@ -1,70 +1,213 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>龍蝦代理人 | Lobster Agent - AI 自動化代理服務</title>
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Segoe UI',system-ui,sans-serif;background:#0a0a0a;color:#fff}
-    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;background:linear-gradient(135deg,#0a0a0a 0%,#1a0a0a 50%,#0a0a1a 100%)}
-    .logo{font-size:5rem;margin-bottom:1rem}    h1{font-size:3rem;margin-bottom:1rem;background:linear-gradient(90deg,#ff6b35,#ff3366);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-    .subtitle{font-size:1.3rem;color:#aaa;max-width:600px;margin-bottom:2rem}
-    .cta{display:inline-block;padding:1rem 2.5rem;background:linear-gradient(90deg,#ff6b35,#ff3366);color:#fff;text-decoration:none;border-radius:8px;font-size:1.1rem;font-weight:600;transition:transform .2s}
-    .cta:hover{transform:scale(1.05)}
-    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;max-width:1200px;margin:4rem auto;padding:0 2rem}
-    .card{background:#111;border:1px solid #222;border-radius:12px;padding:2rem}
-    .card h3{color:#ff6b35;margin-bottom:.5rem}
-    .card p{color:#888;line-height:1.6}
-    .form-section{max-width:600px;margin:4rem auto;padding:2rem;text-align:center}
-    .form-section h2{margin-bottom:1rem}
-    .hl-form{width:100%;min-height:400px;border:none;border-radius:8px}
-    footer{text-align:center;padding:2rem;color:#555;border-top:1px solid #222}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>龍蟾小宇宙 | 你的專屬小精靈團隊</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans TC',sans-serif;background:#fef3c7;color:#1e293b;overflow-x:hidden}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#fde68a 0%,#fed7aa 50%,#fecaca 100%);padding:2rem;position:relative;overflow:hidden}
+.floating{animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.bounce{animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.sparkle{position:absolute;width:10px;height:10px;background:#fbbf24;border-radius:50%;animation:sparkle 2s infinite}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+h1{font-size:3rem;margin-bottom:1rem;background:linear-gradient(135deg,#f97316,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
+.subtitle{font-size:1.4rem;color:#78350f;max-width:600px;line-height:1.8;margin-bottom:2rem}
+.cta{display:inline-block;padding:1.2rem 3rem;background:linear-gradient(135deg,#f97316,#ec4899);color:#fff;border-radius:50px;font-size:1.3rem;font-weight:700;text-decoration:none;box-shadow:0 8px 30px rgba(249,115,22,0.4);transition:0.3s}
+.cta:hover{transform:scale(1.08);box-shadow:0 12px 40px rgba(249,115,22,0.6)}
+.section{padding:4rem 2rem;text-align:center}
+.section h2{font-size:2.2rem;margin-bottom:1rem;color:#c2410c}
+.section p{color:#78350f;font-size:1.1rem;margin-bottom:2rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto}
+.card{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:0.3s;border:3px solid transparent}
+.card:hover{transform:translateY(-8px);border-color:#f97316;box-shadow:0 8px 30px rgba(249,115,22,0.2)}
+.card .icon{font-size:3.5rem;margin-bottom:1rem}
+.card h3{font-size:1.3rem;color:#c2410c;margin-bottom:0.5rem}
+.card p{color:#78350f;line-height:1.7;font-size:1rem}
+.pricing{background:#fff7ed}
+.price-card{background:#fff;border-radius:24px;padding:2.5rem;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,0.08);border:3px solid #fed7aa;transition:0.3s}
+.price-card.popular{border-color:#f97316;transform:scale(1.05)}
+.price-card:hover{box-shadow:0 8px 30px rgba(249,115,22,0.3)}
+.price-card .egg{font-size:4rem;margin-bottom:1rem}
+.price-card h3{font-size:1.5rem;color:#c2410c}
+.price-card .price{font-size:2.5rem;font-weight:900;color:#f97316;margin:1rem 0}
+.price-card .price span{font-size:1rem;color:#78350f;font-weight:400}
+.price-card ul{list-style:none;text-align:left;margin:1.5rem 0}
+.price-card li{padding:0.5rem 0;color:#78350f;font-size:0.95rem}
+.price-card li::before{content:'\2728 ';margin-right:0.5rem}
+.contact{background:linear-gradient(135deg,#fde68a,#fecaca);padding:4rem 2rem;text-align:center}
+.contact form{max-width:500px;margin:2rem auto;display:flex;flex-direction:column;gap:1rem}
+.contact input,.contact textarea{padding:1rem;border-radius:12px;border:2px solid #fed7aa;font-size:1rem;font-family:inherit;background:#fff}
+.contact input:focus,.contact textarea:focus{outline:none;border-color:#f97316}
+.contact textarea{min-height:120px;resize:vertical}
+.contact button{padding:1rem;background:linear-gradient(135deg,#f97316,#ec4899);color:#fff;border:none;border-radius:50px;font-size:1.2rem;font-weight:700;cursor:pointer;transition:0.3s}
+.contact button:hover{transform:scale(1.05)}
+footer{background:#1e293b;color:#fef3c7;padding:2rem;text-align:center;font-size:0.9rem}
+.tg-float{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:linear-gradient(135deg,#0088cc,#00aaff);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff;text-decoration:none;box-shadow:0 4px 20px rgba(0,136,204,0.5);z-index:999;animation:bounce 2s infinite}
+.monster{display:inline-block;animation:wiggle 2s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+</style>
 </head>
 <body>
-  <div class="hero">
-    <div class="logo">🦞</div>
-    <h1>龍蝦代理人</h1>
-    <p class="subtitle">AI 驅動的企業自動化代理服務。從漏斗到成交，全流程 AI 接管。HighLevel CRM + n8n + 綠界金流，一站搞定。</p>
-    <a href="#contact" class="cta">立即諮詢</a>
+
+<!-- 主角區 -->
+<div class="hero">
+  <div class="floating" style="font-size:6rem">🦞</div>
+  <h1>龍蟾小宇宙</h1>
+  <p class="subtitle">想像一下，你有一群可愛的小精靈，每天幫你回覆客人、收錢、發通知…你只要跺著，他們就會乖乖工作！</p>
+  <a href="#contact" class="cta">✨ 我要領養小精靈 ✨</a>
+</div>
+
+<!-- 小精靈介紹 -->
+<div class="section">
+  <h2>✨ 你的小精靈團隊 ✨</h2>
+  <p>每隻小精靈都有自己的獨門絕活，組在一起就是無敵團隊！</p>
+  <div class="cards">
+    <div class="card">
+      <div class="icon monster">🤖</div>
+      <h3>聊天小精靈</h3>
+      <p>客人問啎麼他都會回！半夜三點也不會睡著，24 小時都在線。而且超聯明，會自己判斷客人想要什麼！</p>
+    </div>
+    <div class="card">
+      <div class="icon monster">💰</div>
+      <h3>收錢小精靈</h3>
+      <p>客人下單了？他幫你收錢！信用卡、轉帳、超商代碼…台灣人感要用的付款方式他都會！錢收到馬上通知你。</p>
+    </div>
+    <div class="card">
+      <div class="icon monster">📢</div>
+      <h3>通知小精靈</h3>
+      <p>有人填表單？有人付款？客人問啎麼？他會馬上傳訊息到你的 Telegram，讓你隨時掌握狀況！</p>
+    </div>
+    <div class="card">
+      <div class="icon monster">📋</div>
+      <h3>管家小精靈</h3>
+      <p>所有客人資料、訂單記錄、追蹤進度…他都會幫你整理得清清楚楚，像一本魔法筆記本！</p>
+    </div>
+    <div class="card">
+      <div class="icon monster">🌐</div>
+      <h3>飛毛腿小精靈</h3>
+      <p>你的網站在全世界都超快！不管客人在台北還是東京，打開都像閃電一樣快！</p>
+    </div>
+    <div class="card">
+      <div class="icon monster">🔧</div>
+      <h3>編蹈小精靈</h3>
+      <p>所有小精靈的總指揮！他會安排誰先做什麼、誰後做什麼，讓所有事情自動串在一起。</p>
+    </div>
   </div>
-  <section class="features">
-    <div class="card">
-      <h3>🤖 AI 代理自動化</h3>
-      <p>多模型 AI Council 智能決策，GPT / Grok / DeepSeek 聯合推理，24/7 自動回覆與跟進。</p>
+</div>
+
+<!-- 價格區 -->
+<div class="section pricing">
+  <h2>🌟 領養套餐 🌟</h2>
+  <p>選一個適合你的套餐，小精靈就會開始幫你工作囉！</p>
+  <div class="cards">
+    <div class="price-card">
+      <div class="egg">🥚</div>
+      <h3>孤狼蛋</h3>
+      <div class="price">$2,990<span>/月</span></div>
+      <ul>
+        <li>聊天小精靈 x1</li>
+        <li>通知小精靈 x1</li>
+        <li>管家小精靈 x1</li>
+        <li>每月 500 則訊息</li>
+        <li>基本網站一頁</li>
+      </ul>
+      <a href="#contact" class="cta" style="font-size:1rem;padding:0.8rem 2rem">選這個！</a>
     </div>
-    <div class="card">
-      <h3>📊 HighLevel CRM</h3>
-      <p>完整漏斗管線、自動化表單、Pipeline 追蹤，從潛客到成交全程自動化管理。</p>
+    <div class="price-card popular">
+      <div class="egg">🔥</div>
+      <h3>戰鬥團隊</h3>
+      <div class="price">$6,990<span>/月</span></div>
+      <ul>
+        <li>全部 6 隻小精靈</li>
+        <li>綠界收錢功能</li>
+        <li>Telegram 即時通知</li>
+        <li>無限訊息</li>
+        <li>專屬網站 + 網址</li>
+        <li>每週報告</li>
+      </ul>
+      <a href="#contact" class="cta" style="font-size:1rem;padding:0.8rem 2rem">最多人選！</a>
     </div>
-    <div class="card">
-      <h3>💳 綠界金流整合</h3>
-      <p>台灣在地金流無縫接入，信用卡、ATM、超商代碼一鍵開通，webhook 即時通知。</p>
+    <div class="price-card">
+      <div class="egg">👑</div>
+      <h3>傳說軍團</h3>
+      <div class="price">$14,990<span>/月</span></div>
+      <ul>
+        <li>戰鬥團隊全部功能</li>
+        <li>小精靈學會你的說話方式</li>
+        <li>多個網站支援</li>
+        <li>專人管家服務</li>
+        <li>優先新功能體驗</li>
+        <li>電話諮詢支援</li>
+      </ul>
+      <a href="#contact" class="cta" style="font-size:1rem;padding:0.8rem 2rem">我要最強的！</a>
     </div>
-    <div class="card">
-      <h3>📱 TG / LINE 通知</h3>
-      <p>訂單成立、付款完成、客戶諮詢，即時推送到 Telegram 和 LINE，不漏接任何商機。</p>
-    </div>
-    <div class="card">
-      <h3>🚀 Vercel + Cloudflare</h3>
-      <p>全球 CDN 加速、AI Gateway 智能路由、Edge 運算，毫秒級回應。</p>
-    </div>
-    <div class="card">
-      <h3>🔧 n8n 工作流引擎</h3>
-      <p>視覺化自動化編排，Railway 託管，Supabase 資料庫，完整企業級後台。</p>
-    </div>
-  </section>
-  <section id="contact" class="form-section">
-    <h2>預約諮詢</h2>
-    <p style="color:#888;margin-bottom:1rem">填寫表單，我們的 AI 代理會在 5 分鐘內聯繫您</p>
-    <!-- HighLevel form embed placeholder -->
-    <div id="hl-form-container" style="background:#111;border:1px solid #333;border-radius:8px;padding:2rem;min-height:300px;display:flex;align-items:center;justify-content:center;color:#666">
-      <p>HighLevel 表單載入中... (iframe 將在 CRM 設定完成後嵌入)</p>
-    </div>
-  </section>
-  <footer>
-    <p>&copy; 2026 龍蝦代理人 | Powered by AI for SEO - aiforseo.vip</p>
-  </footer>
+  </div>
+</div>
+
+<!-- 聯絡區 -->
+<div class="contact" id="contact">
+  <h2>📨 跟小精靈說說話 📨</h2>
+  <p class="subtitle" style="margin:0 auto 1rem;color:#78350f">留下你的名字和聯絡方式，我們的小精靈會在 5 分鐘內跟你打招呼！</p>
+  <form id="contactForm">
+    <input type="text" name="name" placeholder="👤 你的名字" required>
+    <input type="tel" name="phone" placeholder="📱 手機號碼" required>
+    <input type="email" name="email" placeholder="✉️ 電子信箱（可以不填）">
+    <textarea name="message" placeholder="💬 跟小精靈說說你的需要..."></textarea>
+    <button type="submit">🚀 送出訊息！</button>
+  </form>
+  <p id="formMsg" style="margin-top:1rem;font-weight:700;color:#16a34a;display:none">✨ 收到囉！小精靈馬上去找你！ ✨</p>
+</div>
+
+<!-- 底部 -->
+<footer>
+  <p>🦞 © 2026 龍蟾小宇宙 | 你的專屬小精靈團隊</p>
+  <p style="margin-top:0.5rem;font-size:0.8rem;color:#94a3b8">彰化縣鹿港鎮 | 服務全台灣</p>
+</footer>
+
+<!-- Telegram 浮動按鈕 -->
+<a href="https://t.me/lobsteragent" target="_blank" class="tg-float" title="傳訊息給我們">✈️</a>
+
+<script>
+// 星星動畫
+function createSparkles(){
+  const hero=document.querySelector('.hero');
+  for(let i=0;i<20;i++){
+    const s=document.createElement('div');
+    s.className='sparkle';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=Math.random()*3+'s';
+    s.style.width=s.style.height=(4+Math.random()*8)+'px';
+    hero.appendChild(s);
+  }
+}
+createSparkles();
+
+// 表單提交
+document.getElementById('contactForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const fd=new FormData(this);
+  const data=Object.fromEntries(fd);
+  const btn=this.querySelector('button');
+  btn.textContent='\u2728 \u50b3\u9001\u4e2d...';
+  btn.disabled=true;
+  try{
+    await fetch('https://n8n.aiforseo.vip/webhook/contact',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data)
+    });
+  }catch(e){}
+  document.getElementById('formMsg').style.display='block';
+  btn.textContent='\u2705 \u5df2\u9001\u51fa\uff01';
+  this.reset();
+  setTimeout(()=>{btn.textContent='\ud83d\ude80 \u9001\u51fa\u8a0a\u606f\uff01';btn.disabled=false;},3000);
+});
+</script>
 </body>
 </html>
